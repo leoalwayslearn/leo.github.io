@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leo — Personal Homepage</title>
+  <meta name="description" content="Leo's personal homepage — student, learner, builder. Explore my projects and get to know me." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #09090f;
+      --bg-2:      #0f0f1a;
+      --bg-3:      #14141f;
+      --surface:   rgba(255,255,255,0.04);
+      --surface-h: rgba(255,255,255,0.08);
+      --border:    rgba(255,255,255,0.08);
+      --border-h:  rgba(255,255,255,0.18);
+      --text:      #e8e8f0;
+      --text-muted:#8888aa;
+      --accent:    #7c6aff;
+      --accent-2:  #00d4ff;
+      --accent-3:  #ff6ac1;
+      --glow-a:    rgba(124,106,255,0.35);
+      --glow-b:    rgba(0,212,255,0.25);
+      --radius:    16px;
+      --radius-sm: 10px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── Animated background ── */
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(90px); opacity: 0.55;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #7c6aff 0%, transparent 70%);
+      top: -200px; left: -150px;
+      animation-delay: 0s;
+    }
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #00d4ff 0%, transparent 70%);
+      bottom: -100px; right: -100px;
+      animation-delay: -6s;
+    }
+    .orb-3 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, #ff6ac1 0%, transparent 70%);
+      top: 50%; left: 55%;
+      animation-delay: -12s;
+    }
+    @keyframes drift {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(40px, -30px) scale(1.08); }
+      100% { transform: translate(-20px, 50px) scale(0.95); }
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 18px 0;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      background: rgba(9,9,15,0.75);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+    nav .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 1.3rem; font-weight: 700; letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 2px; transform: scaleX(0); transition: transform var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 80px;
+      position: relative;
+    }
+    .hero-content { max-width: 700px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: 0.8rem; color: var(--text-muted);
+      margin-bottom: 28px;
+      animation: fadeSlideUp 0.6s ease both;
+    }
+    .hero-badge .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.6; transform: scale(0.8); }
+    }
+
+    .hero-name {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+      animation: fadeSlideUp 0.6s 0.1s ease both;
+    }
+    .hero-name .gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 50%, var(--accent-3) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% 200%;
+      animation: shimmer 4s ease infinite;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 40px;
+      font-weight: 400;
+      animation: fadeSlideUp 0.6s 0.2s ease both;
+    }
+    .hero-tagline span { color: var(--text); font-weight: 500; }
+
+    .hero-cta {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeSlideUp 0.6s 0.3s ease both;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 4px 24px var(--glow-a);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px var(--glow-a);
+    }
+    .btn-ghost {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-h); border-color: var(--border-h);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--text-muted); font-size: 0.75rem; letter-spacing: 1px;
+      text-transform: uppercase;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Section base ── */
+    section {
+      padding: 100px 0;
+      position: relative; z-index: 1;
+    }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .section-label::before {
+      content: ''; display: block;
+      width: 24px; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 2px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700; letter-spacing: -1px;
+      margin-bottom: 48px;
+      line-height: 1.2;
+    }
+
+    /* ── About ── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+    }
+    .about-avatar-wrap {
+      display: flex; justify-content: center;
+    }
+    .about-avatar {
+      position: relative;
+    }
+    .avatar-ring {
+      width: 240px; height: 240px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+      padding: 3px;
+      animation: ring-spin 8s linear infinite;
+    }
+    @keyframes ring-spin {
+      from { filter: hue-rotate(0deg); }
+      to   { filter: hue-rotate(360deg); }
+    }
+    .avatar-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: var(--bg-2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .avatar-badge {
+      position: absolute; bottom: 8px; right: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-radius: 100px; padding: 6px 14px;
+      font-size: 0.75rem; font-weight: 600; color: #fff;
+      border: 2px solid var(--bg);
+    }
+
+    .about-text p {
+      color: var(--text-muted); font-size: 1.05rem; line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .about-text p span { color: var(--text); font-weight: 500; }
+
+    .about-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px; margin-top: 32px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 20px;
+      text-align: center;
+      transition: all var(--transition);
+    }
+    .stat-card:hover {
+      background: var(--surface-h); border-color: var(--border-h);
+      transform: translateY(-4px);
+    }
+    .stat-num {
+      font-size: 1.8rem; font-weight: 800; letter-spacing: -1px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    /* ── Projects ── */
+    #projects { background: none; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative; overflow: hidden;
+      transition: all var(--transition);
+    }
+    .project-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      opacity: 0; transition: opacity var(--transition);
+      border-radius: inherit;
+      z-index: 0;
+    }
+    .project-card:hover {
+      border-color: var(--border-h);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px var(--border-h);
+    }
+    .project-card:hover::before { opacity: 0.05; }
+    .project-card > * { position: relative; z-index: 1; }
+
+    .project-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 20px;
+      box-shadow: 0 4px 16px var(--glow-a);
+    }
+    .project-title {
+      font-size: 1.15rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .project-desc {
+      font-size: 0.9rem; color: var(--text-muted); line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .project-tags {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
+    }
+    .tag {
+      background: rgba(124,106,255,0.12); border: 1px solid rgba(124,106,255,0.25);
+      color: var(--accent); border-radius: 100px;
+      padding: 3px 12px; font-size: 0.75rem; font-weight: 500;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .project-links { display: flex; gap: 12px; }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 600; color: var(--text-muted);
+      text-decoration: none; transition: color var(--transition);
+    }
+    .project-link:hover { color: var(--accent-2); }
+    .project-link svg { width: 14px; height: 14px; }
+
+    .project-card.placeholder {
+      border-style: dashed; opacity: 0.5;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; min-height: 220px;
+    }
+    .project-card.placeholder:hover { transform: none; box-shadow: none; }
+    .placeholder-icon { font-size: 2rem; margin-bottom: 12px; }
+    .placeholder-text { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ── Footer ── */
+    footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer-logo {
+      font-size: 1.1rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-copy {
+      font-size: 0.82rem; color: var(--text-muted);
+    }
+    .footer-socials { display: flex; gap: 16px; }
+    .social-btn {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; color: var(--text-muted);
+      transition: all var(--transition); font-size: 1.1rem;
+    }
+    .social-btn:hover {
+      background: var(--surface-h); border-color: var(--border-h);
+      color: var(--text); transform: translateY(-2px);
+    }
+
+    /* ── Scroll-reveal ── */
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      #about .about-grid { grid-template-columns: 1fr; }
+      .about-avatar-wrap { order: -1; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .hero-cta { flex-direction: column; }
+      .btn { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" id="nav-logo">leo.</a>
+      <ul class="nav-links">
+        <li><a href="#about" id="nav-about">About</a></li>
+        <li><a href="#projects" id="nav-projects">Projects</a></li>
+        <li><a href="https://github.com/leoalwayslearn" target="_blank" rel="noopener" id="nav-github">GitHub ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Open to opportunities &amp; collaborations
+        </div>
+
+        <h1 class="hero-name">
+          Hi, I'm <br/>
+          <span class="gradient-text">Leo.</span>
+        </h1>
+
+        <p class="hero-tagline">
+          A curious <span>student &amp; lifelong learner</span> who loves
+          building things and exploring ideas — one project at a time.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary" id="btn-view-projects">
+            View Projects
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#about" class="btn btn-ghost" id="btn-about-me">About Me</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-line"></div>
+      scroll
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-avatar-wrap reveal">
+          <div class="about-avatar">
+            <div class="avatar-ring">
+              <div class="avatar-inner">&#x1F9D1;&#x200D;&#x1F4BB;</div>
+            </div>
+            <div class="avatar-badge">&#x2728; Always learning</div>
+          </div>
+        </div>
+
+        <div class="about-text reveal" style="transition-delay:0.1s">
+          <p class="section-label">About Me</p>
+          <h2 class="section-title">Passionate about<br/>learning &amp; creating</h2>
+
+          <p>
+            I'm <span>Leo</span> — a student who is endlessly curious about technology,
+            design, and the way things work. I believe the best way to learn is to
+            <span>build</span>, break, and rebuild.
+          </p>
+          <p>
+            When I'm not studying, I'm usually working on side projects, reading
+            docs, or figuring out how to make things look &amp; feel great.
+            I'm especially interested in <span>software development</span>,
+            <span>web technologies</span>, and anything that solves a real problem.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-card" id="stat-projects">
+              <span class="stat-num">10+</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat-card" id="stat-curiosity">
+              <span class="stat-num">&#x221E;</span>
+              <span class="stat-label">Curiosity</span>
+            </div>
+            <div class="stat-card" id="stat-coffee">
+              <span class="stat-num">&#x2615;</span>
+              <span class="stat-label">Fuel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Projects ── -->
+  <section id="projects">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Portfolio</p>
+        <h2 class="section-title">Things I've built</h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <div class="project-card reveal" id="project-1">
+          <div class="project-icon">&#x1F310;</div>
+          <h3 class="project-title">Personal Homepage</h3>
+          <p class="project-desc">
+            This site! A dark-mode personal portfolio built with vanilla HTML, CSS,
+            and JavaScript. Hosted on GitHub Pages.
+          </p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">GitHub Pages</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/leoalwayslearn/leo.github.io" target="_blank" rel="noopener" class="project-link" id="link-homepage-gh">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85.004 1.7.115 2.5.337 1.909-1.29 2.747-1.02 2.747-1.02.546 1.37.202 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+              Source
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card reveal" id="project-2" style="transition-delay:0.1s">
+          <div class="project-icon" style="background:linear-gradient(135deg,#00d4ff,#ff6ac1);">&#x1F4DA;</div>
+          <h3 class="project-title">Study Tracker</h3>
+          <p class="project-desc">
+            A simple but effective tool to log study sessions, track progress
+            across subjects, and stay accountable.
+          </p>
+          <div class="project-tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">LocalStorage</span>
+            <span class="tag">CSS Grid</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link" id="link-tracker-gh">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85.004 1.7.115 2.5.337 1.909-1.29 2.747-1.02 2.747-1.02.546 1.37.202 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card reveal" id="project-3" style="transition-delay:0.2s">
+          <div class="project-icon" style="background:linear-gradient(135deg,#ff6ac1,#7c6aff);">&#x1F916;</div>
+          <h3 class="project-title">Automation Scripts</h3>
+          <p class="project-desc">
+            A collection of Python scripts that automate repetitive daily tasks —
+            file organisation, batch renaming, and more.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Automation</span>
+            <span class="tag">CLI</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link" id="link-scripts-gh">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85.004 1.7.115 2.5.337 1.909-1.29 2.747-1.02 2.747-1.02.546 1.37.202 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card placeholder reveal" id="project-more" style="transition-delay:0.3s" aria-label="More projects coming soon">
+          <div class="placeholder-icon">&#x1F680;</div>
+          <p class="placeholder-text">More projects coming soon&hellip;</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-logo">leo.</span>
+        <p class="footer-copy">&copy; 2026 Leo &middot; Built with &#x2764;&#xFE0F; &amp; curiosity</p>
+        <div class="footer-socials">
+          <a href="https://github.com/leoalwayslearn" target="_blank" rel="noopener" class="social-btn" id="footer-github" title="GitHub" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85.004 1.7.115 2.5.337 1.909-1.29 2.747-1.02 2.747-1.02.546 1.37.202 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Navbar scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60
+        ? 'rgba(9,9,15,0.95)'
+        : 'rgba(9,9,15,0.75)';
+    }, { passive: true });
+  </script>
+</body>
+</html>
